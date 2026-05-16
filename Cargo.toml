@@ -1,0 +1,37 @@
+[package]
+name        = "chrome-for-testing"
+version     = "0.1.0-dev"
+edition     = "2021"
+license     = "MIT OR Apache-2.0"
+description = "Pure-Rust manager for Google's `chrome-for-testing` binaries (chrome-headless-shell + chromedriver). Cross-platform auto-download, cache, sha-pinned, CDP launcher."
+repository  = "https://github.com/lordmacu/chrome-for-testing-rs"
+homepage    = "https://github.com/lordmacu/chrome-for-testing-rs"
+readme      = "README.md"
+keywords    = ["chrome", "chromium", "cdp", "headless", "automation"]
+categories  = ["api-bindings", "command-line-utilities"]
+rust-version = "1.86"
+
+[dependencies]
+tokio              = { version = "1", features = ["macros", "rt-multi-thread", "process", "io-util", "fs", "time"] }
+reqwest            = { version = "0.12", default-features = false, features = ["json", "stream", "rustls-tls"] }
+serde              = { version = "1", features = ["derive"] }
+serde_json         = "1"
+anyhow             = "1"
+thiserror          = "1"
+tracing            = "0.1"
+futures-util       = "0.3"
+zip                = "2"
+sha2               = "0.10"
+hex                = "0.4"
+dirs               = "5"
+
+# CDP client — reuse the existing crate from nexo-rs ecosystem.
+nexo-cdp           = "0.1"
+
+[dev-dependencies]
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+tempfile           = "3"
+
+[[example]]
+name = "smoke"
+path = "examples/smoke.rs"
